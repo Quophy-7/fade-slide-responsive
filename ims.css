@@ -1,0 +1,195 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* Slider Container */
+.slider {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Each Slide */
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Slide Image */
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ✅ Text Overlay */
+.content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 20px 40px;
+  border-radius: 10px;
+  max-width: 80%;
+  opacity: 0;
+  animation: fadeUp 1.5s ease forwards;
+}
+
+/* Animate only when slide becomes active */
+.slide.active .content {
+  animation: fadeUp 1.5s ease forwards;
+}
+
+/* ✅ Fade-in + slide-up animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ✅ Heading and Paragraph Styling */
+.content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  line-height: 50px; /* You requested this */
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.content p {
+  font-size: 1.2rem;
+  line-height: 50px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* Navigation Arrows */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 10px 18px;
+  border-radius: 50%;
+  z-index: 3;
+  transition: 0.3s ease;
+}
+
+.arrow:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.arrow.left {
+  left: 20px;
+}
+
+.arrow.right {
+  right: 20px;
+}
+
+/* Dots Navigation */
+.dots {
+  position: absolute;
+  bottom: 25px;
+  width: 100%;
+  text-align: center;
+  z-index: 3;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin: 0 6px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dot.active {
+  background: white;
+  transform: scale(1.3);
+}
+
+/* ✅ Responsive Adjustments */
+@media (max-width: 1024px) {
+  .content h1 {
+    font-size: 2.5rem;
+    line-height: 45px;
+  }
+  .content p {
+    font-size: 1rem;
+    line-height: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 15px 25px;
+  }
+  .content h1 {
+    font-size: 2rem;
+    line-height: 40px;
+  }
+  .content p {
+    font-size: 1rem;
+    line-height: 35px;
+  }
+  .arrow {
+    font-size: 1.5rem;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    max-width: 90%;
+    padding: 12px 20px;
+  }
+  .content h1 {
+    font-size: 1.6rem;
+    line-height: 35px;
+  }
+  .content p {
+    font-size: 0.9rem;
+    line-height: 30px;
+  }
+  .arrow {
+    font-size: 1.2rem;
+    padding: 6px 10px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+}
